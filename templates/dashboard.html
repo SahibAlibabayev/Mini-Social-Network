@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block body_class %}main-layout inner_page{% endblock %}
+
+<!-- body -->
+<!-- end loader -->
+
+<!-- header -->
+{% block content %}
+<!-- end header inner -->
+<!-- about -->
+<div class="customers">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="titlepage text_align_center">
+                    <h2>Welcome {{ current_user.username }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="satteb text_align_center">
+                    <p>fact that a reader will be distracted by the readable content of a page when looking at its
+                        layout. The point of using Lorem Ipsum is that itfact that a reader will be distracted by the
+                        readable content of a page when looking at its layout. The point of using Lorem Ipsum is that
+                        itfact that a reader will be distracted by the readable content of a page when looking at its
+                        layout. The point of using Lorem Ipsum is that itfact that a reader will be distracted by the
+                        readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it
+                    </p>
+                    <h3>The point of using </h3>
+                    <i><img src="/static/images/custo.jpg" alt="#" /></i>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 text_align_center">
+                <button data-toggle="modal" data-target=".bd-example-modal-lg" type="button"
+                    style=" margin-top:100px; margin-left: 50%; transform: translateX(-50%);" class="read_more"
+                    href="about.html">Add New Photo</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end customers -->
+<div class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div style="margin-top: 50px; margin-bottom: 50px;" class="container">
+                <div class="row">
+                    <div class="col-md-12 ">
+                        <div class="text_align_center">
+                            <h2 style="
+                    font-size: 30px;
+                    margin-bottom: 20px;
+                    color: #D43A8E;
+                ">Add New Photo</h2>
+                        </div>
+                    </div>
+                    <div class="col-md-10 offset-md-1">
+                        <form id="request" class="main_form" method="POST" action="/posts/upload"
+                            enctype="multipart/form-data">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <textarea name="content" style="height: 150px;" class="form_control"
+                                        placeholder="Description" rows="5"></textarea>
+                                </div>
+
+                                <div style="margin-bottom: 20px;" class="col-md-12">
+                                    <input type="file" class="form-control-file" name="file">
+                                </div>
+
+                                <div class="col-md-12">
+                                    <div class="group_form">
+                                        <button type="submit" class="read_more">Upload File</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="gallery">
+    <div class="container_with">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="titlepage text_align_center">
+                    <h2>My Posts</h2>
+                </div>
+            </div>
+        </div>
+        <div class="tz-gallery">
+            <div class="row">
+                {% if posts %}
+                {% for post in posts %}
+                <div class="col-lg-4 col-md-6 ma_bottom30">
+                    <div class="lightbox">
+                        {% if post.image_path %}
+                        <img src="{{ post.image_path }}" alt="Bridge">
+                        {% endif %}
+
+                        <div class="view_main">
+                            <div class="pose">
+                                {% if post.image_path %}
+                                <a class="read_more" href="{{ post.image_path }}">
+                                    <img src="/static/images/ga.png" alt="#" />
+                                </a>
+                                {% endif %}
+
+                                <p>{{ post.content }}</p>
+                                <div class="text_align_center" style="margin-top: 15px;">
+                                    <form method="POST" action="/posts/{{ post.id }}/delete" style="display: inline;">
+                                        <button type="submit" class="read_more btn-delete"
+                                            style="background-color: red; border: none; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fa fa-trash" style="font-size: 24px; color: white;"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                    <p>No Posts Avaliable!</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

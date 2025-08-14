@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block body_class %}main-layout inner_page{% endblock %}
+
+{% block content %}
+<div class="gallery">
+    <div class="container_with">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="titlepage text_align_center">
+                    <h2>Explore</h2>
+                </div>
+            </div>
+        </div>
+        <div class="tz-gallery">
+            <div class="row">
+                {% if posts %}
+                {% for post in posts %}
+                <div class="col-lg-4 col-md-6 ma_bottom30">
+                    <div class="lightbox">
+                        {% if post.image_path %}
+                        <img src="{{ post.image_path }}" alt="Bridge">
+                        {% endif %}
+
+                        <div class="view_main">
+                            <div class="pose">
+                                {% if post.image_path %}
+                                <a class="read_more" href="{{ post.image_path }}">
+                                    <img src="/static/images/ga.png" alt="#" />
+                                </a>
+                                {% endif %}
+
+                                <p>{{ post.content }}</p>
+                                <div class="text_align_center" style="margin-top: 15px;">
+                                    <div class="text_align_center" style="margin-top: 15px;">
+                                        <button class="btn-like" data-post-id="{{ post.id }}"
+                                            style="border:none; background:none; cursor:pointer;">
+                                            <i class="fa fa-heart"
+                                                style="color: {% if current_user and current_user.id in post.liked_by|map(attribute='id') %}red{% else %}gray{% endif %}; font-size: 60px;">
+                                            </i>
+                                            <span class="like-count">{{ post.liked_by|length if post.liked_by else 0
+                                                }}</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p>No Posts Available!</p>
+                {% endif %}
+
+                <div class="col-md-12">
+                    <a class="plus_btn" href="gallery.html">+</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JS for Like Button -->
+<script>
+    document.querySelectorAll('.btn-like').forEach(button => {
+        button.addEventListener('click', async (event) => {
+            event.preventDefault();
+
+            const postId = button.getAttribute('data-post-id');
+            const icon = button.querySelector('i');
+            const countSpan = button.querySelector('.like-count');
+
+            const liked = icon.style.color === 'red';
+            const method = liked ? 'DELETE' : 'POST';
+
+            try {
+                const response = await fetch(`/posts/${postId}/like`, {
+                    method: method,
+                    headers: { "Accept": "application/json" },
+                    credentials: 'include'
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    countSpan.textContent = data.likes_count;
+                    icon.style.color = data.liked ? 'red' : 'gray';
+                } else if (response.status === 401) {
+                    window.location.href = '/auth/login';
+                } else {
+                    const data = await response.json();
+                    alert(data.detail || 'An error occurred!');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Request could not be sent!');
+            }
+        });
+    });
+</script>
+{% endblock content %}

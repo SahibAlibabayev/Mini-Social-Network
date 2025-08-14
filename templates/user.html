@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block body_class %}main-layout inner_page{% endblock %}
+
+<!-- body -->
+<!-- end loader -->
+
+<!-- header -->
+{% block content %}
+<!-- end header inner -->
+<!-- about -->
+<div class="customers">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="titlepage text_align_center">
+                    <h2>Welcome {{ user.username }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="satteb text_align_center">
+                    <p>fact that a reader will be distracted by the readable content of a page when looking at its
+                        layout. The point of using Lorem Ipsum is that itfact that a reader will be distracted by the
+                        readable content of a page when looking at its layout. The point of using Lorem Ipsum is that
+                        itfact that a reader will be distracted by the readable content of a page when looking at its
+                        layout. The point of using Lorem Ipsum is that itfact that a reader will be distracted by the
+                        readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it
+                    </p>
+                    <h3>The point of using </h3>
+                    <i><img src="/static/images/custo.jpg" alt="#" /></i>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+        </div>
+    </div>
+</div>
+<!-- end customers -->
+
+
+<div class="gallery">
+    <div class="container_with">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="titlepage text_align_center">
+                    <h2>My Posts</h2>
+                </div>
+            </div>
+        </div>
+        <div class="tz-gallery">
+            <div class="row">
+                {% if posts %}
+                {% for post in posts %}
+                <div class="col-lg-4 col-md-6 ma_bottom30">
+                    <div class="lightbox">
+                        {% if post.image_path %}
+                        <img src="{{ post.image_path }}" alt="Bridge">
+                        {% endif %}
+
+                        <div class="view_main">
+                            <div class="pose">
+                                {% if post.image_path %}
+                                <a class="read_more" href="{{ post.image_path }}">
+                                    <img src="/static/images/ga.png" alt="#" />
+                                </a>
+                                {% endif %}
+
+                                <p>{{ post.content }}</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                    <p>No Posts Avaliable!</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
